@@ -4,6 +4,12 @@ A passive website security scanner. Enter a URL and get a security score, a risk
 
 > **Responsible use:** only scan websites you own or have permission to test. The scanner is passive (it sends normal HTTP requests and reads the response), but you are still responsible for what you scan.
 
+## Screenshots
+
+| Login | Register |
+|---|---|
+| ![Login page](docs/screenshots/login.png) | ![Register page](docs/screenshots/register.png) |
+
 ## Features
 
 - **Security checks**
