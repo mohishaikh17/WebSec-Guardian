@@ -90,4 +90,4 @@ Copy `.env.example` to `.env` and set:
 
 ## Author
 
-Built by MS as a final-year B.Sc. Computer Science project.
+Built by Mohi Shaikh as a final-year B.Sc. Computer Science project.
