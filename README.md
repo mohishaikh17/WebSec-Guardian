@@ -6,6 +6,24 @@ A passive website security scanner. Enter a URL and get a security score, a risk
 
 ## Screenshots
 
+**Scan page**
+
+![Scan page](docs/screenshots/scan-page.png)
+
+**Scan result with findings and fixes**
+
+![Scan result](docs/screenshots/scan-result.png)
+
+**Scan history**
+
+![Scan history](docs/screenshots/history.png)
+
+**Admin dashboard** (emails blurred)
+
+![Admin dashboard](docs/screenshots/admin-dashboard.png)
+
+**Login and register**
+
 | Login | Register |
 |---|---|
 | ![Login page](docs/screenshots/login.png) | ![Register page](docs/screenshots/register.png) |
