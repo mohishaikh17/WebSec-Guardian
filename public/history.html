@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Scans - WebSec Guardian</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">🛡️ WebSec Guardian</div>
+
+    <div class="nav-actions">
+      <a href="dashboard.html" class="btn btn-outline">Scan</a>
+      <a href="history.html" class="btn btn-primary">My Scans</a>
+      <button id="logoutBtn" class="btn btn-outline">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h3>My Scans</h3>
+      <div id="history">Loading...</div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

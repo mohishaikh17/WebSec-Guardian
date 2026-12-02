@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - WebSec Guardian</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-background">
+  <div class="security-orb orb-one"></div>
+  <div class="security-orb orb-two"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<main class="auth-layout">
+
+  <section class="auth-intro">
+    <div class="intro-brand">
+      <span>🛡️</span>
+      <strong>WebSec Guardian</strong>
+    </div>
+
+    <p class="intro-label">WELCOME BACK</p>
+
+    <h1>Your website security journey starts here.</h1>
+
+    <p class="intro-text">
+      Log in to scan websites, review security findings and track your scan
+      history in one place.
+    </p>
+
+    <div class="login-highlight">
+      <div class="highlight-score">
+        <strong>5</strong>
+        <span>security areas checked</span>
+      </div>
+
+      <div class="highlight-score">
+        <strong>100</strong>
+        <span>maximum posture score</span>
+      </div>
+
+      <div class="highlight-score">
+        <strong>24/7</strong>
+        <span>your history available</span>
+      </div>
+    </div>
+
+    <div class="trust-note">
+      <span>🛡️</span>
+      <span>
+        Passive checks only. WebSec Guardian does not exploit websites or
+        attempt to break into them.
+      </span>
+    </div>
+  </section>
+
+  <section class="card auth-card auth-form-card">
+    <div class="auth-form-heading">
+      <span class="form-icon">👋</span>
+      <div>
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Log in to your security dashboard</p>
+      </div>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input
+          id="login-email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Password</label>
+
+        <div class="password-wrapper">
+          <input
+            id="login-password"
+            type="password"
+            required
+            maxlength="72"
+            autocomplete="current-password"
+            placeholder="Enter your password">
+
+          <button
+            type="button"
+            id="toggleLoginPassword"
+            class="password-toggle">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <div class="forgot-row">
+        <a href="forgot-password.html" class="link">
+          Forgot password?
+        </a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        Login to Dashboard
+      </button>
+    </form>
+
+    <p id="msg" class="msg"></p>
+
+    <div class="auth-divider">
+      <span>New to WebSec Guardian?</span>
+    </div>
+
+    <a href="register.html" class="btn btn-outline btn-block">
+      Create an Account
+    </a>
+
+    <p class="auth-footnote">
+      Securely access your scans, results and personal history.
+    </p>
+  </section>
+
+</main>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://bfsihsfgmoldcjzgpcmp.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmc2loc2ZnbW9sZGNqemdwY21wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5ODQ5NjksImV4cCI6MjEwNjU2MDk2OX0.hyYnJL0gez6DaoP7Nf6S0NNwNrUL_LPRgGNRjqKpWY4";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function showMessage(text, isError = false) {
+  const msg = document.getElementById("msg");
+  msg.textContent = text;
+  msg.className = isError ? "msg error" : "msg success";
+}
+
+const passwordField = document.getElementById("login-password");
+const togglePasswordButton = document.getElementById("toggleLoginPassword");
+
+togglePasswordButton.addEventListener("click", () => {
+  const showing = passwordField.type === "password";
+
+  passwordField.type = showing ? "text" : "password";
+  togglePasswordButton.textContent = showing ? "Hide" : "Show";
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("login-email").value.trim();
+  const password = passwordField.value;
+  const loginButton = event.currentTarget.querySelector(
+    "button[type='submit']"
+  );
+
+  if (!email || !password) {
+    showMessage("Please fill all fields.", true);
+    return;
+  }
+
+  loginButton.disabled = true;
+  loginButton.textContent = "Logging in...";
+
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      showMessage(error.message, true);
+      return;
+    }
+
+    localStorage.setItem("access_token", data.session.access_token);
+
+    showMessage("Login successful. Redirecting...");
+
+    setTimeout(() => {
+      window.location.href = "dashboard.html";
+    }, 800);
+  } catch {
+    showMessage("Login failed. Please try again.", true);
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Login to Dashboard";
+  }
+});
+</script>
+
+</body>
+</html>

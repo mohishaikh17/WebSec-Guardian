@@ -1,0 +1,12 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data and secrets - never commit these
+websec.db
+websec.db-wal
+websec.db-shm
+.secret_key
+.env

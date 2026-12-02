@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - WebSec Guardian</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-background">
+  <div class="security-orb orb-one"></div>
+  <div class="security-orb orb-two"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<main class="auth-layout">
+
+  <section class="auth-intro">
+    <div class="intro-brand">
+      <span>🛡️</span>
+      <strong>WebSec Guardian</strong>
+    </div>
+
+    <p class="intro-label">PASSIVE WEBSITE SECURITY SCANNER</p>
+
+    <h1>Understand your website’s security posture.</h1>
+
+    <p class="intro-text">
+      WebSec Guardian checks important website security settings and explains
+      what you can improve in simple language.
+    </p>
+
+    <div class="security-feature-list">
+      <div class="security-feature">
+        <span>🔒</span>
+        <div>
+          <strong>Security Headers</strong>
+          <small>Check CSP, HSTS and clickjacking protection.</small>
+        </div>
+      </div>
+
+      <div class="security-feature">
+        <span>🍪</span>
+        <div>
+          <strong>Cookie Protection</strong>
+          <small>Review Secure, HttpOnly and SameSite flags.</small>
+        </div>
+      </div>
+
+      <div class="security-feature">
+        <span>📊</span>
+        <div>
+          <strong>Clear Results</strong>
+          <small>Receive a score, findings and practical advice.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card auth-card auth-form-card">
+    <div class="auth-form-heading">
+      <span class="form-icon">✨</span>
+      <div>
+        <h2>Create Account</h2>
+        <p class="subtitle">Start monitoring website security</p>
+      </div>
+    </div>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="reg-email">Email</label>
+        <input
+          id="reg-email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-username">Username</label>
+        <input
+          id="reg-username"
+          type="text"
+          required
+          minlength="3"
+          maxlength="30"
+          pattern="[A-Za-z0-9_.-]+"
+          autocomplete="username"
+          placeholder="Choose a username">
+        <small class="input-help">
+          Letters, numbers, dots, underscores and hyphens only.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+
+        <div class="password-wrapper">
+          <input
+            id="reg-password"
+            type="password"
+            required
+            minlength="6"
+            maxlength="72"
+            autocomplete="new-password"
+            placeholder="Create a password">
+
+          <button
+            type="button"
+            id="toggleRegPassword"
+            class="password-toggle">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <button id="registerBtn" type="submit" class="btn btn-primary btn-block">
+        Create Account
+      </button>
+    </form>
+
+    <p id="msg" class="msg"></p>
+
+    <div class="auth-divider">
+      <span>Already registered?</span>
+    </div>
+
+    <a href="login.html" class="btn btn-outline btn-block">
+      Go to Login
+    </a>
+
+    <p class="auth-footnote">
+      Your account gives you access to scans and personal scan history.
+    </p>
+  </section>
+
+</main>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://bfsihsfgmoldcjzgpcmp.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmc2loc2ZnbW9sZGNqemdwY21wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5ODQ5NjksImV4cCI6MjEwNjU2MDk2OX0.hyYnJL0gez6DaoP7Nf6S0NNwNrUL_LPRgGNRjqKpWY4";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function showMessage(text, isError = false) {
+  const msg = document.getElementById("msg");
+  msg.textContent = text;
+  msg.className = isError ? "msg error" : "msg success";
+}
+
+const passwordField = document.getElementById("reg-password");
+const togglePasswordButton = document.getElementById("toggleRegPassword");
+
+togglePasswordButton.addEventListener("click", () => {
+  const showing = passwordField.type === "password";
+
+  passwordField.type = showing ? "text" : "password";
+  togglePasswordButton.textContent = showing ? "Hide" : "Show";
+});
+
+document.getElementById("registerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("registerBtn");
+  const email = document.getElementById("reg-email").value.trim();
+  const username = document.getElementById("reg-username").value.trim();
+  const password = passwordField.value;
+
+  if (!email || !username || !password) {
+    showMessage("Please fill all fields.", true);
+    return;
+  }
+
+  if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) {
+    showMessage(
+      "Username must contain only letters, numbers, dots, underscores or hyphens.",
+      true
+    );
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Creating account...";
+
+  try {
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          username
+        }
+      }
+    });
+
+    if (error) {
+      showMessage(error.message, true);
+      return;
+    }
+
+    showMessage("Account created successfully. Redirecting to login...");
+    document.getElementById("registerForm").reset();
+
+    setTimeout(() => {
+      window.location.href = "login.html";
+    }, 1200);
+  } catch {
+    showMessage("Registration failed. Please try again.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Account";
+  }
+});
+</script>
+
+</body>
+</html>

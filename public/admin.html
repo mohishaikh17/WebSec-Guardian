@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Admin Dashboard - WebSec Guardian</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+<div class="admin-background">
+  <div class="admin-glow admin-glow-one"></div>
+  <div class="admin-glow admin-glow-two"></div>
+  <div class="admin-grid"></div>
+</div>
+
+<header class="admin-nav">
+  <div class="admin-brand">
+    <div class="admin-logo">🛡️</div>
+
+    <div>
+      <strong>WebSec Guardian</strong>
+      <small>Administrator Console</small>
+    </div>
+  </div>
+
+  <div class="admin-nav-actions">
+    <div class="admin-session-status">
+      <span class="admin-online-dot"></span>
+      <span id="adminIdentity">Administrator</span>
+    </div>
+
+    <a href="dashboard.html" class="btn btn-outline">
+      Exit Admin
+    </a>
+
+    <button id="logoutBtn" type="button" class="btn btn-outline">
+      Logout
+    </button>
+  </div>
+</header>
+
+<main class="admin-container">
+
+  <div id="adminMessage"></div>
+
+  <section class="admin-page-heading">
+    <div>
+      <p class="admin-eyebrow">SECURITY OPERATIONS CENTER</p>
+
+      <h1>Administrator Dashboard</h1>
+
+      <p class="admin-heading-description">
+        Monitor user accounts, review scan activity and observe the overall
+        security posture of the platform.
+      </p>
+    </div>
+
+    <button id="refreshAllBtn" type="button" class="btn btn-primary admin-refresh-btn">
+      <span>↻</span>
+      Refresh Data
+    </button>
+  </section>
+
+  <section class="admin-stats-grid">
+    <article class="admin-stat-card admin-stat-users">
+      <div class="admin-stat-icon">👥</div>
+
+      <div class="admin-stat-content">
+        <span>Total Users</span>
+        <strong id="totalUsers">—</strong>
+        <small>Registered accounts</small>
+      </div>
+    </article>
+
+    <article class="admin-stat-card admin-stat-scans">
+      <div class="admin-stat-icon">🔍</div>
+
+      <div class="admin-stat-content">
+        <span>Total Scans</span>
+        <strong id="totalScans">—</strong>
+        <small>Recorded scan activity</small>
+      </div>
+    </article>
+
+    <article class="admin-stat-card admin-stat-warning">
+      <div class="admin-stat-icon">⚠️</div>
+
+      <div class="admin-stat-content">
+        <span>High-Risk Scans</span>
+        <strong id="highRiskScans">—</strong>
+        <small>Requires attention</small>
+      </div>
+    </article>
+
+    <article class="admin-stat-card admin-stat-score">
+      <div class="admin-stat-icon">📊</div>
+
+      <div class="admin-stat-content">
+        <span>Average Score</span>
+        <strong id="averageScore">—</strong>
+        <small>Across recorded scans</small>
+      </div>
+    </article>
+  </section>
+
+  <section class="admin-panel-card">
+    <div class="admin-panel-header">
+      <div class="admin-section-title">
+        <div class="admin-section-icon">👤</div>
+
+        <div>
+          <h2>User Accounts</h2>
+          <p>Review registered accounts and their assigned roles.</p>
+        </div>
+      </div>
+
+      <button id="refreshUsersBtn" type="button" class="btn btn-outline">
+        Refresh Users
+      </button>
+    </div>
+
+    <div class="admin-toolbar">
+      <div class="admin-search-wrapper">
+        <span>⌕</span>
+
+        <input
+          id="userSearch"
+          type="search"
+          placeholder="Search by email or username..."
+          autocomplete="off">
+      </div>
+    </div>
+
+    <div id="users">
+      <p class="admin-loading">Loading users...</p>
+    </div>
+  </section>
+
+  <section class="admin-panel-card">
+    <div class="admin-panel-header">
+      <div class="admin-section-title">
+        <div class="admin-section-icon">🛰️</div>
+
+        <div>
+          <h2>Scan Activity</h2>
+          <p>Review recent website scans performed by registered users.</p>
+        </div>
+      </div>
+
+      <button id="refreshScansBtn" type="button" class="btn btn-outline">
+        Refresh Scans
+      </button>
+    </div>
+
+    <div class="admin-toolbar admin-scan-toolbar">
+      <div class="admin-search-wrapper">
+        <span>⌕</span>
+
+        <input
+          id="scanSearch"
+          type="search"
+          placeholder="Search URLs or users..."
+          autocomplete="off">
+      </div>
+
+      <select id="riskFilter" aria-label="Filter scans by risk level">
+        <option value="all">All risk levels</option>
+        <option value="low">Low risk</option>
+        <option value="moderate">Moderate risk</option>
+        <option value="high">High risk</option>
+      </select>
+    </div>
+
+    <div id="scans">
+      <p class="admin-loading">Loading scan activity...</p>
+    </div>
+  </section>
+
+  <footer class="admin-footer">
+    <span>🛡️ WebSec Guardian</span>
+    <span>Administrator monitoring console</span>
+  </footer>
+
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

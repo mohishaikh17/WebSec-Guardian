@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - WebSec Guardian</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+<header class="nav dashboard-nav">
+  <div class="brand dashboard-brand">
+    <span class="brand-shield">🛡️</span>
+    <div>
+      <strong>WebSec Guardian</strong>
+      <small>Passive Website Security Scanner</small>
+    </div>
+  </div>
+
+  <div class="nav-actions">
+    <span id="whoami" class="whoami"></span>
+
+    <a
+      href="admin.html"
+      id="adminLink"
+      class="btn btn-outline"
+      style="display: none;">
+      Admin Panel
+    </a>
+
+    <a href="history.html" class="btn btn-outline">
+      My Scans
+    </a>
+
+    <button id="logoutBtn" type="button" class="btn btn-outline">
+      Logout
+    </button>
+  </div>
+</header>
+
+<main class="dashboard-container">
+
+  <section class="dashboard-hero">
+    <div class="hero-content">
+      <p class="dashboard-eyebrow">SECURITY POSTURE MONITORING</p>
+
+      <h1>Check how securely a website is configured.</h1>
+
+      <p class="dashboard-description">
+        WebSec Guardian performs a passive scan of publicly available website
+        headers and cookies. Get a security score, detected issues, and
+        practical advice for improvement.
+      </p>
+
+      <div class="hero-points">
+        <span>🔒 HTTPS</span>
+        <span>🛡️ Security Headers</span>
+        <span>🍪 Cookie Flags</span>
+        <span>📊 Clear Recommendations</span>
+      </div>
+    </div>
+
+    <div class="hero-shield">
+      <div class="shield-ring ring-one"></div>
+      <div class="shield-ring ring-two"></div>
+      <div class="shield-icon">🛡️</div>
+    </div>
+  </section>
+
+  <section class="scan-panel card">
+    <div class="scan-panel-heading">
+      <div>
+        <p class="panel-label">NEW SECURITY CHECK</p>
+        <h2>Scan a Website</h2>
+        <p>
+          Enter a public website address to inspect its basic security posture.
+        </p>
+      </div>
+
+      <div class="scan-status">
+        <span class="status-dot"></span>
+        Passive scan
+      </div>
+    </div>
+
+    <form id="scanForm" class="scan-bar">
+      <div class="scan-input-wrapper">
+        <span class="input-prefix">https://</span>
+
+        <input
+          id="url"
+          type="text"
+          placeholder="example.com"
+          required
+          maxlength="2048"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Website URL">
+      </div>
+
+      <button id="scanBtn" type="submit" class="btn btn-primary scan-submit">
+        <span>Scan Website</span>
+        <span>→</span>
+      </button>
+    </form>
+
+    <p class="scan-note">
+      Only scan websites that you own or have permission to assess.
+    </p>
+  </section>
+
+  <section class="dashboard-info-grid">
+    <article class="dashboard-info-card">
+      <div class="info-icon">🔐</div>
+      <h3>Safe and Passive</h3>
+      <p>
+        The scanner sends a normal request and reads response headers and
+        cookies. It does not exploit or attack the target.
+      </p>
+    </article>
+
+    <article class="dashboard-info-card">
+      <div class="info-icon">⚡</div>
+      <h3>Five Security Areas</h3>
+      <p>
+        Checks include HTTPS, security headers, cookie flags, CORS wildcard
+        access, and server-version leakage.
+      </p>
+    </article>
+
+    <article class="dashboard-info-card">
+      <div class="info-icon">💡</div>
+      <h3>Actionable Advice</h3>
+      <p>
+        Every detected issue includes an explanation, improvement advice, and
+        a copy-paste configuration example.
+      </p>
+    </article>
+  </section>
+
+  <section id="result" class="dashboard-result-section"></section>
+
+</main>
+
+<footer class="dashboard-footer">
+  <p>
+    WebSec Guardian provides an indicative security posture score, not a
+    complete professional security audit.
+  </p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
